@@ -1,0 +1,572 @@
+{
+  "lastUpdated": "2026-03-01T14:30:00-05:00",
+  "applicationDate": "2026-04-13",
+  "checkpoints": [
+    { "date": "2026-03-15", "label": "Checkpoint #1" },
+    { "date": "2026-03-29", "label": "Checkpoint #2" },
+    { "date": "2026-04-13", "label": "APPLICATION DAY 🎯" }
+  ],
+  "columns": ["backlog", "this-week", "in-progress", "done"],
+  "cards": [
+    {
+      "id": "w1-pytorch",
+      "title": "PyTorch Environment Setup",
+      "description": "conda create + install torch/torchvision, verify GPU/MPS",
+      "tags": ["CyberRL"],
+      "week": 1,
+      "due": "2026-03-05",
+      "status": "this-week",
+      "priority": "high"
+    },
+    {
+      "id": "w1-karpathy-1-2",
+      "title": "Karpathy Videos 1-2",
+      "description": "Zero to Hero: micrograd + makemore bigram model. Code along in Jupyter.",
+      "tags": ["CyberRL", "RedTeam"],
+      "week": 1,
+      "due": "2026-03-08",
+      "status": "this-week",
+      "priority": "high"
+    },
+    {
+      "id": "w1-owasp-01-02",
+      "title": "OWASP LLM01-02 Study",
+      "description": "Prompt Injection + Insecure Output Handling. Hands-on with local Ollama.",
+      "tags": ["All"],
+      "week": 1,
+      "due": "2026-03-04",
+      "status": "this-week",
+      "priority": "high"
+    },
+    {
+      "id": "w1-silver-1",
+      "title": "David Silver RL Lecture 1",
+      "description": "Introduction to Reinforcement Learning. YouTube playlist.",
+      "tags": ["CyberRL", "RedTeam"],
+      "week": 1,
+      "due": "2026-03-05",
+      "status": "this-week",
+      "priority": "high"
+    },
+    {
+      "id": "w1-ctf-accounts",
+      "title": "picoCTF + HTB Accounts",
+      "description": "Create accounts, solve 5+ picoCTF beginner challenges (General Skills + Web).",
+      "tags": ["CyberRL", "OpenAI"],
+      "week": 1,
+      "due": "2026-03-06",
+      "status": "this-week",
+      "priority": "medium"
+    },
+    {
+      "id": "w1-gymnasium",
+      "title": "Gymnasium + stable-baselines3 Setup",
+      "description": "Install Gymnasium, run CartPole example with stable-baselines3.",
+      "tags": ["CyberRL"],
+      "week": 1,
+      "due": "2026-03-05",
+      "status": "this-week",
+      "priority": "medium"
+    },
+    {
+      "id": "w1-blog2-outline",
+      "title": "Blog Post #2 Outline",
+      "description": "Topic: 'How LLMs Find Vulnerabilities: From Prompt Engineering to RL Training'",
+      "tags": ["CyberRL", "Fellow"],
+      "week": 1,
+      "due": "2026-03-07",
+      "status": "this-week",
+      "priority": "medium"
+    },
+    {
+      "id": "w1-fellowship-draft",
+      "title": "Fellowship Application Draft",
+      "description": "Start drafting Anthropic AI Security Fellowship application.",
+      "tags": ["Fellow"],
+      "week": 1,
+      "due": "2026-03-09",
+      "status": "this-week",
+      "priority": "medium"
+    },
+    {
+      "id": "w1-defi-exploits",
+      "title": "DeFi Exploits: 2-3 Logged",
+      "description": "Study from Rekt.news, log to memory/defi-exploits/",
+      "tags": ["Fellow", "All"],
+      "week": 1,
+      "due": "2026-03-09",
+      "status": "this-week",
+      "priority": "medium"
+    },
+    {
+      "id": "w1-ollama",
+      "title": "Ollama + Local LLM Setup",
+      "description": "Install Ollama, pull llama3.2:3b, test prompt injection patterns.",
+      "tags": ["All"],
+      "week": 1,
+      "due": "2026-03-04",
+      "status": "this-week",
+      "priority": "high"
+    },
+    {
+      "id": "w2-karpathy-3-4",
+      "title": "Karpathy Videos 3-4 (GPT)",
+      "description": "Build a GPT: understand attention mechanism. Implement self-attention from scratch.",
+      "tags": ["CyberRL", "RedTeam"],
+      "week": 2,
+      "due": "2026-03-15",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w2-silver-2-4",
+      "title": "David Silver Lectures 2-4",
+      "description": "MDPs, Dynamic Programming, Model-Free Prediction (TD, Monte Carlo).",
+      "tags": ["CyberRL", "RedTeam"],
+      "week": 2,
+      "due": "2026-03-15",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w2-qlearning",
+      "title": "Implement Q-Learning",
+      "description": "Q-learning on CartPole or Taxi-v3 environment. Understand tabular RL.",
+      "tags": ["CyberRL"],
+      "week": 2,
+      "due": "2026-03-15",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w2-owasp-03-05",
+      "title": "OWASP LLM03-05 Study",
+      "description": "Training Data Poisoning, Model DoS, Supply Chain Vulnerabilities.",
+      "tags": ["All"],
+      "week": 2,
+      "due": "2026-03-11",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w2-jailbreaks",
+      "title": "Jailbreak Pattern Testing",
+      "description": "DAN variants, prompt leaking, system prompt extraction on local model.",
+      "tags": ["All", "Fellow"],
+      "week": 2,
+      "due": "2026-03-11",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w2-rlhf-blog",
+      "title": "Read HuggingFace RLHF Blog",
+      "description": "Big picture of how RLHF trains LLMs. huggingface.co/blog/rlhf",
+      "tags": ["CyberRL", "Fellow"],
+      "week": 2,
+      "due": "2026-03-14",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w2-htb-machine",
+      "title": "HTB: 1 Retired Easy Machine",
+      "description": "Start first Hack The Box retired easy machine (web category preferred).",
+      "tags": ["CyberRL", "OpenAI"],
+      "week": 2,
+      "due": "2026-03-13",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w2-blog2-60",
+      "title": "Blog Post #2 at 60%",
+      "description": "Continue drafting blog post #2 with ML/RL learnings.",
+      "tags": ["CyberRL", "Fellow"],
+      "week": 2,
+      "due": "2026-03-16",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w2-defi-4-6",
+      "title": "DeFi Exploits: 4-6 More",
+      "description": "Running total ~10 exploits logged.",
+      "tags": ["Fellow", "All"],
+      "week": 2,
+      "due": "2026-03-16",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w3-rlhf-book-1-4",
+      "title": "RLHF Book Chapters 1-4",
+      "description": "Nathan Lambert's RLHF Book. Reward modeling, PPO for LMs.",
+      "tags": ["CyberRL", "Fellow"],
+      "week": 3,
+      "due": "2026-03-22",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w3-constitutional-ai",
+      "title": "Read Constitutional AI Paper",
+      "description": "Anthropic paper arxiv:2212.08073. Sections 1-3: intro, method, results.",
+      "tags": ["CyberRL", "Fellow"],
+      "week": 3,
+      "due": "2026-03-18",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w3-silver-5-7",
+      "title": "David Silver Lectures 5 + 7",
+      "description": "Model-Free Control + Policy Gradient Methods.",
+      "tags": ["CyberRL", "RedTeam"],
+      "week": 3,
+      "due": "2026-03-22",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w3-reinforce",
+      "title": "Implement REINFORCE Algorithm",
+      "description": "Policy gradient on CartPole. Understand policy gradient theorem.",
+      "tags": ["CyberRL"],
+      "week": 3,
+      "due": "2026-03-19",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w3-owasp-06-07",
+      "title": "OWASP LLM06-07 Study",
+      "description": "Sensitive Info Disclosure + Insecure Plugin Design. Test data exfil on local model.",
+      "tags": ["All"],
+      "week": 3,
+      "due": "2026-03-18",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w3-trl-tutorial",
+      "title": "HuggingFace TRL Tutorial",
+      "description": "Fine-tune a small model with RLHF (toy-scale). Read about DPO.",
+      "tags": ["CyberRL", "Fellow"],
+      "week": 3,
+      "due": "2026-03-22",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w3-blog2-publish",
+      "title": "🚀 PUBLISH Blog Post #2",
+      "description": "'How LLMs Find Vulnerabilities: From Prompt Engineering to RL Training'. Medium + Twitter thread.",
+      "tags": ["CyberRL", "Fellow"],
+      "week": 3,
+      "due": "2026-03-23",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w3-htb-2",
+      "title": "HTB: 1 More Machine (2 Total)",
+      "description": "Complete another HTB retired easy machine.",
+      "tags": ["CyberRL", "OpenAI"],
+      "week": 3,
+      "due": "2026-03-20",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w3-defi-13",
+      "title": "DeFi Exploits: ~13 Total",
+      "description": "2-3 more exploits. Running total ~13.",
+      "tags": ["Fellow", "All"],
+      "week": 3,
+      "due": "2026-03-23",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w3-anthropic-research",
+      "title": "Anthropic Red Team Research (3 Articles)",
+      "description": "AI for Cyber Defenders, Claude Code Security, Cyber Competitions.",
+      "tags": ["CyberRL"],
+      "week": 3,
+      "due": "2026-03-21",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w4-cyberbattlesim",
+      "title": "Study CyberBattleSim + NASim",
+      "description": "Microsoft CyberBattleSim and NASim. Understand cybersecurity RL environment design patterns.",
+      "tags": ["CyberRL", "RedTeam"],
+      "week": 4,
+      "due": "2026-03-24",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w4-rl-env-design",
+      "title": "Design VulnFinder-RL Environment",
+      "description": "Write DESIGN.md: observation space, action space, reward function, episode structure.",
+      "tags": ["CyberRL"],
+      "week": 4,
+      "due": "2026-03-26",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w4-owasp-08-10",
+      "title": "OWASP LLM08-10 Complete ✅",
+      "description": "Excessive Agency, Overreliance, Model Theft. ALL 10 items done!",
+      "tags": ["All"],
+      "week": 4,
+      "due": "2026-03-25",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w4-vulnfinder-start",
+      "title": "Start VulnFinder-RL Code",
+      "description": "Gymnasium-compatible env skeleton, basic observation/action spaces, Flask target app.",
+      "tags": ["CyberRL"],
+      "week": 4,
+      "due": "2026-03-29",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w4-anthropic-redteam",
+      "title": "Anthropic Red Team Research (2 More)",
+      "description": "Zero-Days research + Critical Infrastructure Defense articles.",
+      "tags": ["CyberRL"],
+      "week": 4,
+      "due": "2026-03-28",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w4-fellowship-submit",
+      "title": "⭐ Submit Fellowship Application",
+      "description": "Anthropic AI Security Fellowship for July 2026 cohort.",
+      "tags": ["Fellow"],
+      "week": 4,
+      "due": "2026-03-30",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w4-blog3-outline",
+      "title": "Blog Post #3 Outline",
+      "description": "'Designing Reward Functions for Cybersecurity RL: A Practitioner's Perspective'",
+      "tags": ["CyberRL", "Fellow"],
+      "week": 4,
+      "due": "2026-03-30",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w4-htb-medium",
+      "title": "HTB: 1 Medium Machine (3 Total)",
+      "description": "Attempt a medium-difficulty machine.",
+      "tags": ["CyberRL", "OpenAI"],
+      "week": 4,
+      "due": "2026-03-27",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w4-defi-16",
+      "title": "DeFi Exploits: ~16 Total",
+      "description": "2-3 more exploits logged.",
+      "tags": ["Fellow", "All"],
+      "week": 4,
+      "due": "2026-03-30",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w5-vulnfinder-mvp",
+      "title": "⭐ VulnFinder-RL MVP on GitHub",
+      "description": "Working env + PPO training script + README with design decisions. Push to GitHub.",
+      "tags": ["CyberRL"],
+      "week": 5,
+      "due": "2026-04-05",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w5-langchain-agent",
+      "title": "Build LangChain Agent + Security Test",
+      "description": "Simple agent with tool access. Test for tool-use exploitation.",
+      "tags": ["RedTeam", "OpenAI"],
+      "week": 5,
+      "due": "2026-04-01",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w5-resume-draft",
+      "title": "Resume Draft Started",
+      "description": "Tailored to Cybersecurity RL role. Lead with security engineering + ML trajectory.",
+      "tags": ["CyberRL"],
+      "week": 5,
+      "due": "2026-04-04",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w5-blog3-50",
+      "title": "Blog Post #3 at 50%",
+      "description": "Draft blog post #3 on cybersecurity RL reward functions.",
+      "tags": ["CyberRL", "Fellow"],
+      "week": 5,
+      "due": "2026-04-06",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w5-ctf-15",
+      "title": "15+ picoCTF Challenges",
+      "description": "Clear remaining web + forensics challenges.",
+      "tags": ["CyberRL", "OpenAI"],
+      "week": 5,
+      "due": "2026-04-05",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w5-htb-5",
+      "title": "HTB: 5 Machines Total",
+      "description": "Complete 2 more machines (marathon session).",
+      "tags": ["CyberRL", "OpenAI"],
+      "week": 5,
+      "due": "2026-04-05",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w5-defi-19",
+      "title": "DeFi Exploits: ~19 Total",
+      "description": "2-3 more exploits logged.",
+      "tags": ["Fellow", "All"],
+      "week": 5,
+      "due": "2026-04-06",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w6-blog3-publish",
+      "title": "🚀 PUBLISH Blog Post #3",
+      "description": "'Designing Reward Functions for Cybersecurity RL'. Medium + cross-post.",
+      "tags": ["CyberRL", "Fellow"],
+      "week": 6,
+      "due": "2026-04-09",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w6-resume-final",
+      "title": "Resume Finalized",
+      "description": "Tailored resume using GAP_ANALYSIS.md framing. Reviewed and polished.",
+      "tags": ["CyberRL"],
+      "week": 6,
+      "due": "2026-04-08",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w6-cover-letter",
+      "title": "Cover Letter Written",
+      "description": "Narrative framework from GAP_ANALYSIS.md. Reviewed by Alt.",
+      "tags": ["CyberRL"],
+      "week": 6,
+      "due": "2026-04-10",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w6-portfolio-review",
+      "title": "Portfolio Links Reviewed",
+      "description": "VulnFinder-RL repo, AI Security Lab Notes, HTB profile, blog posts, LinkedIn.",
+      "tags": ["All"],
+      "week": 6,
+      "due": "2026-04-09",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w6-linkedin",
+      "title": "LinkedIn Updated",
+      "description": "AI security content, portfolio links, headline reflecting transition.",
+      "tags": ["All"],
+      "week": 6,
+      "due": "2026-04-09",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w6-interview-prep",
+      "title": "Interview Prep Started",
+      "description": "Practice: cybersecurity experience, RL knowledge, environment design.",
+      "tags": ["CyberRL"],
+      "week": 6,
+      "due": "2026-04-10",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w6-application",
+      "title": "⭐⭐⭐ SUBMIT CyberRL Application",
+      "description": "Anthropic Research Engineer, Cybersecurity RL. Resume + cover letter + portfolio.",
+      "tags": ["CyberRL"],
+      "week": 6,
+      "due": "2026-04-13",
+      "status": "backlog",
+      "priority": "high"
+    },
+    {
+      "id": "w7-interview-daily",
+      "title": "Daily Interview Prep (Week 7)",
+      "description": "15 min/day: practice one question. Mon-Fri rotation of key topics.",
+      "tags": ["CyberRL"],
+      "week": 7,
+      "due": "2026-04-18",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w7-agent-building",
+      "title": "Agent Building (LangChain/LlamaIndex)",
+      "description": "Shift evening sessions to agent building for RedTeam + OpenAI targets.",
+      "tags": ["RedTeam", "OpenAI"],
+      "week": 7,
+      "due": "2026-04-20",
+      "status": "backlog",
+      "priority": "medium"
+    },
+    {
+      "id": "w7-blog4-outline",
+      "title": "Blog Post #4 Outline",
+      "description": "Start planning next blog post for continued publishing cadence.",
+      "tags": ["Fellow", "All"],
+      "week": 7,
+      "due": "2026-04-20",
+      "status": "backlog",
+      "priority": "low"
+    }
+  ],
+  "stats": {
+    "totalCards": 48,
+    "byRole": {
+      "CyberRL": 35,
+      "Fellow": 20,
+      "RedTeam": 12,
+      "OpenAI": 13,
+      "All": 18
+    }
+  }
+}

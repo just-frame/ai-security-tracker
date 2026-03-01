@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>AI Security Tracker — March–April 2026</title>
+<style>
+  :root {
+    --bg: #0a0e14;
+    --surface: #111820;
+    --surface2: #1a2130;
+    --border: #1e2a3a;
+    --text: #c5cdd8;
+    --text-dim: #6b7a8d;
+    --accent: #00e5ff;
+    --accent-dim: #004d57;
+    --green: #00ff88;
+    --green-dim: #003d22;
+    --orange: #ff9f1c;
+    --orange-dim: #3d2600;
+    --red: #ff3860;
+    --red-dim: #3d0015;
+    --purple: #b388ff;
+    --purple-dim: #2a1a47;
+    --yellow: #ffde03;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .header h1 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .header h1 span { color: var(--text-dim); font-weight: 400; }
+
+  .countdown {
+    font-size: 13px;
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  .countdown .days { font-size: 18px; color: var(--yellow); }
+
+  /* Progress Bar */
+  .progress-section {
+    margin-top: 12px;
+  }
+
+  .progress-bar-container {
+    background: var(--surface2);
+    border-radius: 6px;
+    height: 8px;
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 6px;
+    transition: width 0.6s ease;
+  }
+
+  .progress-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .progress-stats .done-count { color: var(--green); font-weight: 600; }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+  /* View Toggle */
+  .view-toggle {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .view-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .view-btn:hover { border-color: var(--accent); color: var(--text); }
+  .view-btn.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+
+  /* Kanban Board */
+  .board {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    overflow-x: auto;
+    min-height: calc(100vh - 200px);
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .column {
+    min-width: 280px;
+    max-width: 320px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  .column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px 8px 0 0;
+    position: sticky;
+    top: 0;
+  }
+
+  .column-header h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+
+  .column-header .count {
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  /* Column colors */
+  .col-backlog .column-header { border-left: 3px solid var(--text-dim); }
+  .col-backlog .column-header h2 { color: var(--text-dim); }
+
+  .col-this-week .column-header { border-left: 3px solid var(--orange); }
+  .col-this-week .column-header h2 { color: var(--orange); }
+
+  .col-in-progress .column-header { border-left: 3px solid var(--accent); }
+  .col-in-progress .column-header h2 { color: var(--accent); }
+
+  .col-done .column-header { border-left: 3px solid var(--green); }
+  .col-done .column-header h2 { color: var(--green); }
+
+  .column-body {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 8px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    cursor: default;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 229, 255, 0.08);
+  }
+
+  .card.priority-high { border-left: 3px solid var(--red); }
+  .card.priority-medium { border-left: 3px solid var(--orange); }
+  .card.priority-low { border-left: 3px solid var(--text-dim); }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-CyberRL { background: var(--accent-dim); color: var(--accent); }
+  .tag-Fellow { background: var(--purple-dim); color: var(--purple); }
+  .tag-RedTeam { background: var(--red-dim); color: var(--red); }
+  .tag-OpenAI { background: var(--green-dim); color: var(--green); }
+  .tag-All { background: var(--surface); color: var(--text-dim); border: 1px solid var(--border); }
+
+  .card-week {
+    font-size: 10px;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .card-due {
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  .card-due.overdue { color: var(--red); font-weight: 600; }
+  .card-due.soon { color: var(--orange); }
+
+  /* Done card styling */
+  .col-done .card {
+    opacity: 0.7;
+    border-left-color: var(--green) !important;
+  }
+
+  .col-done .card-title {
+    text-decoration: line-through;
+    color: var(--text-dim);
+  }
+
+  /* Timeline View */
+  .timeline {
+    display: none;
+    padding: 16px;
+  }
+
+  .timeline.active { display: block; }
+  .board.hidden { display: none; }
+
+  .timeline-week {
+    margin-bottom: 24px;
+  }
+
+  .timeline-week-header {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    padding: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .timeline-week-header .week-progress {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .timeline-week-header .week-progress span { color: var(--green); font-weight: 600; }
+
+  .timeline-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 16px;
+    border-left: 2px solid var(--border);
+    margin-left: 12px;
+  }
+
+  .timeline-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .timeline-card.status-done {
+    opacity: 0.6;
+  }
+
+  .timeline-card.status-done .tc-title {
+    text-decoration: line-through;
+    color: var(--text-dim);
+  }
+
+  .timeline-card.status-in-progress {
+    border-left: 3px solid var(--accent);
+  }
+
+  .tc-left { flex: 1; min-width: 200px; }
+
+  .tc-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .tc-right {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .status-badge {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+  }
+
+  .status-backlog { background: var(--surface); color: var(--text-dim); border: 1px solid var(--border); }
+  .status-this-week { background: var(--orange-dim); color: var(--orange); }
+  .status-in-progress { background: var(--accent-dim); color: var(--accent); }
+  .status-done { background: var(--green-dim); color: var(--green); }
+
+  /* Checkpoint markers */
+  .checkpoint {
+    background: var(--surface);
+    border: 2px dashed var(--yellow);
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin: 16px 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--yellow);
+  }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--text-dim);
+    text-align: center;
+  }
+
+  .footer .last-updated { color: var(--accent); }
+
+  /* Mobile responsive */
+  @media (max-width: 768px) {
+    .column {
+      min-width: 85vw;
+      max-width: 85vw;
+    }
+
+    .board {
+      padding: 12px;
+      gap: 10px;
+    }
+
+    .header { padding: 12px 16px; }
+    .header h1 { font-size: 14px; }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .column {
+      min-width: 90vw;
+      max-width: 90vw;
+    }
+
+    .card { padding: 8px 10px; }
+    .card-title { font-size: 12px; }
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card { animation: fadeIn 0.3s ease; }
+
+  /* Empty column message */
+  .empty-col {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { height: 6px; width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <h1>⚡ AI Security Tracker <span>// March–April 2026</span></h1>
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+    </div>
+    <div class="progress-stats">
+      <span><span class="done-count" id="doneCount">0</span> / <span id="totalCount">0</span> milestones</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="CyberRL">CyberRL</button>
+    <button class="filter-btn" data-filter="Fellow">Fellow</button>
+    <button class="filter-btn" data-filter="RedTeam">RedTeam</button>
+    <button class="filter-btn" data-filter="OpenAI">OpenAI</button>
+  </div>
+
+  <div class="view-toggle">
+    <button class="view-btn active" data-view="kanban">Kanban</button>
+    <button class="view-btn" data-view="timeline">Timeline</button>
+  </div>
+</div>
+
+<div class="stats-grid" id="statsGrid"></div>
+
+<div class="board" id="board"></div>
+<div class="timeline" id="timeline"></div>
+
+<div class="footer">
+  Updated: <span class="last-updated" id="lastUpdated">—</span> · Data: <code>tracker.json</code> · Built by Alt ⚡
+</div>
+
+<script>
+const COLUMN_CONFIG = {
+  'backlog':     { label: 'Backlog',      class: 'col-backlog' },
+  'this-week':   { label: 'This Week',    class: 'col-this-week' },
+  'in-progress': { label: 'In Progress',  class: 'col-in-progress' },
+  'done':        { label: 'Done',         class: 'col-done' }
+};
+
+let data = null;
+let activeFilter = 'all';
+let activeView = 'kanban';
+
+async function loadData() {
+  try {
+    const res = await fetch('data/tracker.json?' + Date.now());
+    data = await res.json();
+    render();
+  } catch (e) {
+    document.getElementById('board').innerHTML =
+      '<p style="padding:40px;color:var(--red);text-align:center;">Failed to load tracker.json</p>';
+  }
+}
+
+function getFilteredCards() {
+  if (!data) return [];
+  if (activeFilter === 'all') return data.cards;
+  return data.cards.filter(c => c.tags.includes(activeFilter));
+}
+
+function daysUntil(dateStr) {
+  const target = new Date(dateStr + 'T00:00:00');
+  const now = new Date();
+  const diff = target - now;
+  return Math.ceil(diff / (1000 * 60 * 60 * 24));
+}
+
+function formatDue(due) {
+  const days = daysUntil(due);
+  const d = new Date(due + 'T00:00:00');
+  const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  if (days < 0) return `<span class="card-due overdue">${label} (${Math.abs(days)}d late)</span>`;
+  if (days <= 3) return `<span class="card-due soon">${label} (${days}d)</span>`;
+  return `<span class="card-due">${label}</span>`;
+}
+
+function renderCard(card) {
+  const tags = card.tags.map(t => `<span class="tag tag-${t}">${t}</span>`).join('');
+  return `
+    <div class="card priority-${card.priority}" data-id="${card.id}">
+      <div class="card-title">${card.title}</div>
+      <div class="card-desc">${card.description}</div>
+      <div class="card-meta">
+        <div class="card-tags">${tags}</div>
+        <div>
+          <span class="card-week">W${card.week}</span>
+          ${formatDue(card.due)}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderBoard() {
+  const board = document.getElementById('board');
+  const cards = getFilteredCards();
+  let html = '';
+
+  for (const [status, config] of Object.entries(COLUMN_CONFIG)) {
+    const colCards = cards.filter(c => c.status === status);
+    html += `
+      <div class="column ${config.class}">
+        <div class="column-header">
+          <h2>${config.label}</h2>
+          <span class="count">${colCards.length}</span>
+        </div>
+        <div class="column-body">
+          ${colCards.length ? colCards.map(renderCard).join('') : '<div class="empty-col">No items</div>'}
+        </div>
+      </div>
+    `;
+  }
+
+  board.innerHTML = html;
+}
+
+function renderTimeline() {
+  const timeline = document.getElementById('timeline');
+  const cards = getFilteredCards();
+  let html = '';
+
+  const weeks = [...new Set(cards.map(c => c.week))].sort((a, b) => a - b);
+
+  const checkpointWeeks = {
+    2: { date: '2026-03-15', label: 'Checkpoint #1' },
+    4: { date: '2026-03-29', label: 'Checkpoint #2' },
+    6: { date: '2026-04-13', label: '🎯 APPLICATION DAY' }
+  };
+
+  for (const week of weeks) {
+    const weekCards = cards.filter(c => c.week === week);
+    const done = weekCards.filter(c => c.status === 'done').length;
+    const total = weekCards.length;
+    const startDate = new Date(`2026-03-${3 + (week - 1) * 7}`.padEnd(10, '0'));
+
+    html += `
+      <div class="timeline-week">
+        <div class="timeline-week-header">
+          <span>Week ${week} — ${getWeekLabel(week)}</span>
+          <span class="week-progress"><span>${done}</span>/${total} done</span>
+        </div>
+        <div class="timeline-cards">
+          ${weekCards.map(c => `
+            <div class="timeline-card status-${c.status}">
+              <div class="tc-left">
+                <div class="tc-title">${c.title}</div>
+              </div>
+              <div class="tc-right">
+                ${c.tags.slice(0, 2).map(t => `<span class="tag tag-${t}">${t}</span>`).join('')}
+                <span class="status-badge status-${c.status}">${c.status.replace('-', ' ')}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    if (checkpointWeeks[week]) {
+      html += `<div class="checkpoint">${checkpointWeeks[week].label} — ${checkpointWeeks[week].date}</div>`;
+    }
+  }
+
+  timeline.innerHTML = html;
+}
+
+function getWeekLabel(week) {
+  const labels = {
+    1: 'ML Foundations + CTF Start',
+    2: 'RL Fundamentals + Transformers',
+    3: 'RLHF Deep Dive + LLM Training',
+    4: 'Cybersecurity × RL Intersection',
+    5: 'Portfolio Building + CTF Push',
+    6: 'APPLICATION WEEK 🎯',
+    7: 'Interview Prep + Momentum'
+  };
+  return labels[week] || `Week ${week}`;
+}
+
+function renderStats() {
+  const cards = getFilteredCards();
+  const done = cards.filter(c => c.status === 'done').length;
+  const inProgress = cards.filter(c => c.status === 'in-progress').length;
+  const thisWeek = cards.filter(c => c.status === 'this-week').length;
+  const appDays = daysUntil('2026-04-13');
+
+  const grid = document.getElementById('statsGrid');
+  grid.innerHTML = `
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--green)">${done}</div>
+      <div class="stat-label">Done</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--accent)">${inProgress}</div>
+      <div class="stat-label">In Progress</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:var(--orange)">${thisWeek}</div>
+      <div class="stat-label">This Week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:${appDays <= 14 ? 'var(--red)' : 'var(--yellow)'}">${appDays}</div>
+      <div class="stat-label">Days to Apply</div>
+    </div>
+  `;
+}
+
+function renderCountdown() {
+  const days = daysUntil('2026-04-13');
+  const el = document.getElementById('countdown');
+  el.innerHTML = `<span class="days">${days}</span> days to application`;
+}
+
+function updateProgress() {
+  const cards = getFilteredCards();
+  const done = cards.filter(c => c.status === 'done').length;
+  const total = cards.length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+function render() {
+  renderCountdown();
+  renderStats();
+  renderBoard();
+  renderTimeline();
+  updateProgress();
+
+  if (data && data.lastUpdated) {
+    const d = new Date(data.lastUpdated);
+    document.getElementById('lastUpdated').textContent =
+      d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  // Show correct view
+  document.getElementById('board').classList.toggle('hidden', activeView !== 'kanban');
+  document.getElementById('timeline').classList.toggle('active', activeView === 'timeline');
+}
+
+// Filter buttons
+document.getElementById('filters').addEventListener('click', e => {
+  if (!e.target.classList.contains('filter-btn')) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  activeFilter = e.target.dataset.filter;
+  render();
+});
+
+// View toggle
+document.querySelector('.view-toggle').addEventListener('click', e => {
+  if (!e.target.classList.contains('view-btn')) return;
+  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  activeView = e.target.dataset.view;
+  render();
+});
+
+// Load data
+loadData();
+
+// Auto-refresh every 60 seconds
+setInterval(loadData, 60000);
+</script>
+
+</body>
+</html>
